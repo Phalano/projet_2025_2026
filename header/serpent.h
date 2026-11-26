@@ -5,8 +5,8 @@
 
 typedef struct Cellule {
     char lettre;
-    int x; //position x sur la map
-    int y; //position y sur la map
+    int x; //position colonne x sur la map
+    int y; //position ligne y sur la map
     struct Cellule* suiv;
 } Cellule, *Serpent;
 

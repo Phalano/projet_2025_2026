@@ -9,8 +9,8 @@ Serpent initialiser_serpent(int x_depart, int y_depart){
         return NULL;
     }
     nouv->lettre = 'z';// Initialisation de la lettre du serpent
-    nouv->x = x_depart;// Initialisation de la position x du serpent
-    nouv->y = y_depart;// Initialisation de la position y du serpent
+    nouv->x = x_depart;// Initialisation de la position x colonne du serpent
+    nouv->y = y_depart;// Initialisation de la position y ligne du serpent
     nouv->suiv = NULL;
     return nouv;// Retourne le pointeur vers le nouveau morceau du serpent
 }
@@ -47,13 +47,13 @@ int verifier_collision(Serpent tete, int nouv_x, int nouv_y, const matrice* cart
         return 1;
     }
 
-    if (matrice_get(carte, nouv_y, nouv_x) == '#'){// Vérifie si le nouveau morceau entre en collision avec un mur sur la carte
+    if (matrice_get(carte, nouv_y, nouv_x) == '#'){ // Vérifie si les nouvelles coordonnées correspondent à un mur sur la carte
         fprintf(stderr, "Erreur : collision avec un mur.\n");
         return 1;
     }
 
     Serpent actuel = tete;// 'actuel' pointera sur le même morceau que 'tete' et permet le déplacement de morceau en morceau
-    while (actuel != NULL){
+    while (actuel != NULL){ // Parcourt tous les morceaux du serpent pour vérifier la collision avec le corps du serpent
         if(actuel->x == nouv_x && actuel->y == nouv_y){// Vérifie si les coordonnées du nouveau morceau correspondent à celles d'un morceau existant
             fprintf(stderr, "Erreur : collision avec le corps du serpent.\n");
             return 1;
