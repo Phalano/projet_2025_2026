@@ -1,7 +1,6 @@
 #include "../header/map.h"
 #include "../header/matrice.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 // Source - https://stackoverflow.com/q/230062
 // Posted by Dave Marshall, modified by community. See post 'Timeline' for change history
@@ -20,32 +19,24 @@ int exists(const char *fname)
 //Verifie si la map dans le fichier map.txt est correcte
 
 int map_correct(FILE* map){
-    int i, j, n, m, p;
-    char o, k;
-    for(i = 1; i < 6; i++){
-        for(j = 1; j < 4; j++){
-            fscanf(map, "%d", &m);
-            if(m != 0){
-                fclose(map);
+    int i, j, lign, col;
+    char o;
+    fscanf(map, "%d %d", lign, col);
+    for(i = 0; i < lign; i++){
+        for(j = 0; j < col; j++){
+            fscanf(map, "%c", &o);
+            if(i == 0 || i == lign - 1){
+                if(o != '#'){
+                    return 0;
+                }
+            }
+        }
+        if(j == 0 || j == col - 1){
+            if(0 != '#'){
                 return 0;
             }
         }
     }
-    for(n = 0; n < 7; n++){
-        fscanf(map, "%c", &o);
-        if(o != '#'){
-            fclose(map);
-            return 0;
-        }
-    }
-    for(p = 0; p < 5; p++){
-        fscanf(map, "%c", &k);
-        if(k != '#'){
-            fclose(map);
-            return 0;
-        }
-    }
-    
     fclose(map);
     return 1;
 }
@@ -53,26 +44,36 @@ int map_correct(FILE* map){
 
 //Creer la map, et la sauvegarde dans le fichier map.txt dans le dossier bin, il le creer si il n'existe pas
 
-void map_create(){
-    if(exists("../bin/map.txt") == 1){
-        if(map_correct("../bin/map.txt") == 1){
-            FILE* fp = fopen("../bin/map.txt", "r");
-            matrice* mp = matrice_file(fp);
-            return mp;
+int map_create(int col, int lign){
+    int choix;
+    if(exists("sauvegarde/map.txt") == 1){
+        FILE* fp = fopen("sauvegarde/map.txt", "r");
+        if(map_correct(fp) == 1){
+            fclose(fp);
+            return 1;
+        }
+        printf("La map n'est pas valide\nvoulez vous une nouvelle carte: \n1- oui     2-non\n");
+        scanf("%d", &choix);
+        if(choix != 1){
+            return 0;
         }
     }
-    FILE* fp = fopen("../bin/map.txt", "w");
-    matrice* m = matrice_create(5, 7);
+    // A refaire, logique pas bonne
+    /*if(choix == 1){
+        FILE* fp = fopen("sauvegarde/map.txt", "w");
+    }
+    matrice* m = matrice_create(col, lign);
     int i, j;
     matrice_null(m);
-    for(i = 0;  i < m->col; i++){
+    for(i = 0;  i < m->lign; i++){
         matrice_set(m, 0, i, "#");
-        matrice_set(m, 6, i, "#");
+        matrice_set(m, m->lign - 1, i, "#");
     }
-    for(j = 0; j < m->lign; j++){
+    for(j = 0; j < m->col; j++){
         matrice_set(m, j, 0, "#");
-        matrice_set(m, j, 4, "#");
+        matrice_set(m, j, m->col - 1, "#");
     }
     matrice_save(m, fp);
     fclose(fp);
+    */
 }
