@@ -1,6 +1,5 @@
 #include "../header/matrice.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 matrice* matrice_create(int col, int lign)
 {
@@ -73,10 +72,10 @@ void matrice_set(matrice* m, int i, int j, char x)
         return;
     }
 
-    if (i >= 0 && i < m->lign &&
-        j >= 0 && j < m->col) {
+    if (i >= 0 && i < m->lign && j >= 0 && j < m->col) {
         m->elt[i][j] = x;
     }
+    return;
 }
 
 void matrice_print(matrice* m)
@@ -88,7 +87,7 @@ void matrice_print(matrice* m)
 
     for (i = 0; i < m->lign; i++) {
         for (j = 0; j < m->col; j++) {
-            printf("%c ", m->elt[i][j]);
+            printf("%c", m->elt[i][j]);
         }
         printf("\n");
     }
@@ -109,12 +108,13 @@ matrice* matrice_file(FILE* fp)
 
     r = matrice_create(m, n);
     if (r == NULL) {
+        matrice_free(r);
         return NULL;
     }
 
     for (i = 0; i < r->lign; i++) {
         for (j = 0; j < r->col; j++) {
-            if (fscanf(fp, " %c", &r->elt[i][j]) != 1) {
+            if (fscanf(fp, "%c", &r->elt[i][j]) != 1) {
                 matrice_free(r);
                 return NULL;
             }
@@ -133,8 +133,11 @@ void matrice_save(matrice* m, FILE* fp)
 
     for (i = 0; i < m->lign; i++) {
         for (j = 0; j < m->col; j++) {
-            fprintf(fp, "%c ", m->elt[i][j]);
+            fprintf(fp, "%c", m->elt[i][j]);
         }
         fprintf(fp, "\n");
     }
+    matrice_free(m);
+    fclose(fp);
+    return;
 }
