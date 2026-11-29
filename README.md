@@ -94,8 +94,8 @@ make clean
 | Touche | Action |
 | :---: | :--- |
 | **`o`** | Déplacer vers le haut |
-| **`l`** | Déplacer vers le bas |
 | **`k`** | Déplacer vers la gauche |
+| **`l`** | Déplacer vers le bas |
 | **`m`** | Déplacer vers la droite |
 | **`q`** | Quitter la partie (ouvre le menu de pause / sauvegarde) |
 
