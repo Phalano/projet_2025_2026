@@ -50,7 +50,6 @@ int map_correct(FILE* map){
     return 1;
 }
 
-
 //Creer la map, et la sauvegarde dans le fichier map.txt dans le dossier bin, il le creer si il n'existe pas
 
 void map_create(){

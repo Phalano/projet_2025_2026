@@ -1,8 +1,9 @@
 #ifndef MENU_H
 #define MENU_H
 
-/*Fais apparaître le menu du jeu*/
+#include "jeu.h"
 
-void AfficherMenu(void);
+Jeu *menu_depart(void);
+int menu_fin(Jeu **jeu, int perdu);
 
 #endif
