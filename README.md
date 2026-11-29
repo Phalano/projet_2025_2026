@@ -1,6 +1,6 @@
 # Projet Snake — Programmation Avancée (C)
 
-Émulateur du jeu **Snake** en langage C dans un terminal, réalisé dans le cadre du module de **Programmation Avancée (Programmation 3)**.
+Jeu **Snake** en langage C dans un terminal, réalisé dans le cadre du module de **Programmation Avancée (Programmation 3)**.
 
 ---
 
@@ -14,7 +14,7 @@
 
 ## Présentation du jeu
 
-Le joueur dirige un serpent représenté par une succession de lettres minuscules (`a`–`z`, initialement `z` en haut à gauche) à travers une carte délimitée par des murs (`#`).  
+Le joueur dirige un serpent représenté par une succession de lettres minuscules (`a`–`z`, initialement `z` en haut à gauche) à travers une carte délimitée par des murs (`#`).
 Des bonus alphabétiques apparaissent aléatoirement sur la carte : les manger fait grandir le serpent (la lettre du bonus devient la nouvelle tête) et augmente le score. La partie se termine si le serpent heurte un obstacle (`#`), sort de la carte ou se mord la queue.
 
 ---
@@ -81,7 +81,7 @@ projet_2025_2026/
 make
 
 # Lancer le jeu
-./bin/snake
+./main
 
 # Nettoyer les fichiers objets et l'exécutable
 make clean
